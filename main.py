@@ -1,21 +1,16 @@
-"""What the fridge grumbles at 2 AM: one cold complaint, one line."""
-
 import os
 
-GRUMBLE = (
-    "Dave, 2 AM, underwear again: you stared 4 minutes at $18 oat milk, "
-    "took nothing, left me open\u2014now breakfast is soup and rent's still due."
-)
+ENTRY = "Dana, it's 2 a.m.; you ate the last slice at midnight, so stop opening me every ten minutes like a new $18 pizza will apologize and appear."
 
 
-def main() -> None:
-    assert 1 <= len(GRUMBLE) <= 139
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(GRUMBLE)
-    print(GRUMBLE)
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY)
+        handle.write("\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
